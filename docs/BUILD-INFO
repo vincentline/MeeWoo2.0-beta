@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=057c6cae297436fb4f540f2743e947b9d51469e4
+commit=06747a54dd7658253a9e80a5e4a6a8a419e41f59
 branch=main
-built_at=2026-11-10T10:38:08.186Z
-subject=fix(yyeva): strict key spec checks and v1.3.0.42 build
+built_at=2026-11-18T06:46:16.327Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.43）
