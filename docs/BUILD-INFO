@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=0a99c5f614777b0d4847d28f243f9b364d3ddaa9
+commit=0392f856b3d972ac0f89241a4319b0ba9450621d
 branch=main
-built_at=2026-11-21T13:56:42.313Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.44）
+built_at=2026-11-27T08:34:39.531Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.45，导出队列槽位 + 关面板不取消）
