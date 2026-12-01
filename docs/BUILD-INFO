@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=0392f856b3d972ac0f89241a4319b0ba9450621d
+commit=9db2b0290afd3398466fb1a3a38384ce35c3f1c9
 branch=main
-built_at=2026-11-27T08:34:39.531Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.45，导出队列槽位 + 关面板不取消）
+built_at=2026-12-01T05:50:35.601Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.46，WebP 编码 Worker）
