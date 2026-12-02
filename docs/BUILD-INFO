@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=9db2b0290afd3398466fb1a3a38384ce35c3f1c9
+commit=46d760d5b07935866cd56ea2a045b2b5618bb184
 branch=main
-built_at=2026-12-01T05:50:35.601Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.46，WebP 编码 Worker）
+built_at=2026-12-02T13:11:11.573Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.47，导出失败收口 + SVGA 结构自检 + GIF/WebP 帧时长）
