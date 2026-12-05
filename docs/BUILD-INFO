@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=46d760d5b07935866cd56ea2a045b2b5618bb184
+commit=2d2036e52aa25fbf847c1530d981728ba1f97500
 branch=main
-built_at=2026-12-02T13:11:11.573Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.47，导出失败收口 + SVGA 结构自检 + GIF/WebP 帧时长）
+built_at=2026-12-05T07:00:50.248Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.48，PNG 压缩页依赖入库）
