@@ -1,5 +1,9 @@
 .DS_Store
 node_modules/
 dist/
+# PNG 压缩静态页的 compressorjs 是运行时依赖（tinypng-lib 按相对路径 import），不是构建产物；
+# 被上面的 dist/ 忽略会导致线上 404、压缩静默降级为「无压缩」
+!docs/pages/png-compression/assets/js/libs/compressorjs/dist/
+!docs/pages/png-compression/assets/js/libs/compressorjs/dist/**
 *.local
 *.log
