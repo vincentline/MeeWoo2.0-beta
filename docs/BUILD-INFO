@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=2fa15cf6cce80ad2974a4871b6b77d86174bc33f
+commit=9350a529ebec7684b1785664a6cd92dac99be13a
 branch=main
-built_at=2026-11-08T20:43:27.398Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.35）
+built_at=2026-12-06T17:31:31.898Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.49，导出提速三期 + WebP/音频/预热）
