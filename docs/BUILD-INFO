@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=0cee02416a8be0ba5270f277930881057095b14b
+commit=2f6f55fe1935cab2dc182543226df2c35ef8f408
 branch=main
-built_at=2026-12-09T02:50:31.231Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.50，ffmpeg core 裁剪版 8.7MB）
+built_at=2026-12-09T03:24:33.531Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.50，core.js 改 LF 形态）
