@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=2d2036e52aa25fbf847c1530d981728ba1f97500
+commit=ee4bce9224bd481a2bdc7d7a98d3970153c6150f
 branch=main
-built_at=2026-12-05T07:00:50.248Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.48，PNG 压缩页依赖入库）
+built_at=2026-12-09T08:53:28.430Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.53，SVGA 缩放空帧修复）
