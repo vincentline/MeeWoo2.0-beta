@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=34b07bc26fee45e114d8c18c764b585f5c5be2ea
+commit=cd8f3e2949c2d43666337d5a865e50cd2f448721
 branch=main
-built_at=2026-12-09T06:02:23.393Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.51）
+built_at=2026-12-09T06:08:37.097Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.52）
