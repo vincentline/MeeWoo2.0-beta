@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=7e84614ce10f2893a12f39b6a3d579dd41025b1b
+commit=f8186b6cb973fd338bcc59fa85509b9dd552e527
 branch=main
-built_at=2026-12-13T19:05:15.879Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.58；mao.mp3 第三声）
+built_at=2026-12-16T18:31:57.651Z
+subject=chore(build): 更新 docs 构建产物（设置 Agent 接入 tab 与 AI 换风格 loading）
