@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=f8186b6cb973fd338bcc59fa85509b9dd552e527
+commit=3c285db884cb9f5833de5db34afb219254d3c735
 branch=main
-built_at=2026-12-16T18:31:57.651Z
-subject=chore(build): 更新 docs 构建产物（设置 Agent 接入 tab 与 AI 换风格 loading）
+built_at=2026-12-17T02:31:13.619Z
+subject=chore(build): 更新 docs 构建产物（面板 hover/统一关闭清单/工作台遮罩不关闭）
