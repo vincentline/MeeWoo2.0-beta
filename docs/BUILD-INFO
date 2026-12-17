@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=3c285db884cb9f5833de5db34afb219254d3c735
+commit=539c7c250ab393e8401c7dbb67571ae1dc5c195f
 branch=main
-built_at=2026-12-17T02:31:13.619Z
-subject=chore(build): 更新 docs 构建产物（面板 hover/统一关闭清单/工作台遮罩不关闭）
+built_at=2026-12-17T05:03:22.736Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.61 · 导出全路径抓帧提速）
