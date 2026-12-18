@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <!--
   移植自 MeeWoo 1.0 docs/sth_auto.html（2026-10-18，任务 t-0bec3e2f）。
-  纯静态页：Vue2 内联运行时 + 本地 lib（vue/svga/pako/protobuf/jszip/ffmpeg），由 Vite 原样服务在站点根。
+  纯静态页：Vue2 内联运行时 + 本地 lib（vue/svga/pako/protobuf/jszip/ffmpeg-esm），由 Vite 原样服务在站点根。
+  - 2026-12-18 礼物导出 MP4 的 ffmpeg 改接主站方案：本地 @ffmpeg/ffmpeg 0.12 ESM 运行时（assets/js/lib/ffmpeg-esm/）
+    + 腾讯云 COS 裁剪版 core（与主程序同一地址 —— blog-1258489735/other/lib/meewoo/ffmpeg-core/v1/，共享 HTTP 缓存；
+    换 core 时与主程序一起改 v2 前缀）。旧版 ffmpeg.min.js（0.11 API，unpkg core）不再由本页加载。
   - 名人礼物基本款：SVGA 与图标 PNG 均已本地化（assets/mingren_gift_1photo/），路径相对化，可离线走通。
   - 大R头像框：图标 PNG 本地，SVGA 仍走 1.0 远程 COS（该桶有 referer 白名单，仅生产域 www.meewoo.me 可拉取；
     localhost 下点选大R会提示「获取文件失败」，属已知环境限制，不影响名人礼物基本款）。
@@ -2438,16 +2441,14 @@
 
           giftLoadFFmpeg: async function () {
             if (window.ffmpegInstance && window.ffmpegLoaded) return window.ffmpegInstance;
-            if (!window.FFmpeg) {
-              await new Promise(function (resolve, reject) {
-                var script = document.createElement('script');
-                script.src = 'assets/js/lib/ffmpeg.min.js';
-                script.onload = resolve; script.onerror = reject;
-                document.head.appendChild(script);
-              });
-            }
-            var ffmpeg = window.FFmpeg.createFFmpeg({ log: false });
-            await ffmpeg.load();
+            // 与主程序同一份裁剪版 core（COS 托管，对象带 immutable 缓存头 → 与主程序/多次导出共享 HTTP 缓存）
+            var coreBase = 'https://blog-1258489735.cos.ap-chengdu.myqcloud.com/other/lib/meewoo/ffmpeg-core/v1/';
+            var mod = await import('./assets/js/lib/ffmpeg-esm/index.js');
+            var ffmpeg = new mod.FFmpeg();
+            await ffmpeg.load({
+              coreURL: coreBase + 'ffmpeg-core.js',
+              wasmURL: coreBase + 'ffmpeg-core.wasm'
+            });
             window.ffmpegInstance = ffmpeg;
             window.ffmpegLoaded = true;
             return ffmpeg;
@@ -2534,17 +2535,18 @@
               var blob = await new Promise(function (resolve) { blackCanvas.toBlob(resolve, 'image/jpeg', 0.6); });
               var data = new Uint8Array(await blob.arrayBuffer());
               var filename = 'frame_' + String(i).padStart(4, '0') + '.jpg';
-              ffmpeg.FS('writeFile', filename, data);
+              await ffmpeg.writeFile(filename, data);
               if (i % 5 === 0) await new Promise(function (r) { setTimeout(r, 0); });
             }
             var args = ['-framerate', String(fps), '-i', 'frame_%04d.jpg', '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-pix_fmt', 'yuv420p', '-crf', '23', '-preset', 'medium', '-movflags', '+faststart', '-an', 'output.mp4'];
-            await ffmpeg.run.apply(ffmpeg, args);
-            var mp4Data = ffmpeg.FS('readFile', 'output.mp4');
-            var mp4Blob = new Blob([mp4Data.buffer], { type: 'video/mp4' });
+            var code = await ffmpeg.exec(args);
+            if (code !== 0) throw new Error('MP4 编码失败（ffmpeg 退出码 ' + code + '）');
+            var mp4Data = await ffmpeg.readFile('output.mp4');
+            var mp4Blob = new Blob([mp4Data], { type: 'video/mp4' });
             for (var k = 0; k < dualFrames.length; k++) {
-              try { ffmpeg.FS('unlink', 'frame_' + String(k).padStart(4, '0') + '.jpg'); } catch (e) { }
+              try { await ffmpeg.deleteFile('frame_' + String(k).padStart(4, '0') + '.jpg'); } catch (e) { }
             }
-            try { ffmpeg.FS('unlink', 'output.mp4'); } catch (e) { }
+            try { await ffmpeg.deleteFile('output.mp4'); } catch (e) { }
             return mp4Blob;
           },
 

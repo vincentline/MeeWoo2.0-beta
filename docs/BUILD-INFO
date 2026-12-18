@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=d9d520408d6c38910cb46817360c3fcfe7341dc7
+commit=7cdec6f06fb1258fdf77d084c560d50ebc386517
 branch=main
-built_at=2026-12-17T06:12:30.688Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.62 · 双通道识别与空帧修复）
+built_at=2026-12-18T16:15:51.445Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.63 · Agent 接入 2.0 + ffmpeg core 迁腾讯云 COS）
