@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=7cdec6f06fb1258fdf77d084c560d50ebc386517
+commit=10ff0952dcf5e6ec11b705a217fce119dca3239c
 branch=main
-built_at=2026-12-18T16:15:51.445Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.63 · Agent 接入 2.0 + ffmpeg core 迁腾讯云 COS）
+built_at=2026-12-19T14:48:32.270Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.64 · VAP 对齐官方/TCE）
