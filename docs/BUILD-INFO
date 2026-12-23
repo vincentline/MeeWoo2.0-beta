@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=199bc70d74d90a2af5d5b46802d2cee55e0295a4
+commit=105e7c7ab26f4aae56e9792939c29467199f807e
 branch=main
-built_at=2026-12-22T13:54:29.829Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.66 · TEP 双通道 MP4 支持）
+built_at=2026-12-23T09:56:04.521Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.67 · 统一 MP4编辑与三目标分段变速）
