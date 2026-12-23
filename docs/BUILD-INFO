@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=105e7c7ab26f4aae56e9792939c29467199f807e
+commit=af9c55213e33baeaeb9c8630723bab5348396e1f
 branch=main
-built_at=2026-12-23T09:56:04.521Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.67 · 统一 MP4编辑与三目标分段变速）
+built_at=2026-12-23T16:20:39.562Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.68 · PNG 图片编辑 + 转SVGA 面板入口）
