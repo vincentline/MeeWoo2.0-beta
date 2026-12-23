@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=af9c55213e33baeaeb9c8630723bab5348396e1f
+commit=51d1690704bb7d865c929057ab90e67a4ad500a6
 branch=main
-built_at=2026-12-23T16:20:39.562Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.68 · PNG 图片编辑 + 转SVGA 面板入口）
+built_at=2026-12-23T20:21:20.527Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.69 · 调色管线模块化与层栈顺序）
