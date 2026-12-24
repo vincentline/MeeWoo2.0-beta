@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=c7a22f84b93bbd3686a5a8a9ff4f24128bd07796
+commit=e772991aefe92e35eba57c5cf3c8c9baa9ddc8d9
 branch=main
-built_at=2026-12-24T03:31:59.993Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.70 · 抽屉底部改版与使用反馈入口）
+built_at=2026-12-24T12:40:59.146Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.71 · SVGA 导出队列参数修复与 TCMP4 播放集成）
