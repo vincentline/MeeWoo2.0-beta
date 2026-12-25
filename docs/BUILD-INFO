@@ -1,5 +1,5 @@
 source=MeeWoo2.0
-commit=e772991aefe92e35eba57c5cf3c8c9baa9ddc8d9
+commit=db7a752864d2d788c7a95e5447d52540f9affcf0
 branch=main
-built_at=2026-12-24T12:40:59.146Z
-subject=chore(build): 更新 docs 构建产物（v1.3.0.71 · SVGA 导出队列参数修复与 TCMP4 播放集成）
+built_at=2026-12-25T17:41:53.944Z
+subject=chore(build): 更新 docs 构建产物（v1.3.0.72 · Avatar 小图标生成页 + 批量导入/粘贴 + 图片另存为自定义尺寸）

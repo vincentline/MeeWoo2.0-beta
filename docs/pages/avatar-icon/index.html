@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avatar 小图标生成 - MeeWoo</title>
+
+  <!-- 纯前端静态工具页（类似 png-compression / fix-garbled-text）：拖图 → 自动识别类型 → 按 zaky-avatar
+       图标口径（v4，make_icon.py 为真相源）在浏览器内拼成 198×198 图标并下载；不依赖本地服务 -->
+  <link rel="stylesheet" href="avatar-icon.css">
+</head>
+
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-container">
+        <div class="header-left">
+          <a href="/" class="logo-link" title="回到主页">
+            <img class="logo-img" src="../shared/img/logo.png" alt="MeeWoo Logo" width="24" height="24">
+          </a>
+          <h1 class="header-title">Avatar 小图标生成</h1>
+        </div>
+        <div class="header-actions">
+          <span class="header-tag">198×198 图标</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="intro">
+        把装扮素材拖进来 → 自动识别类型 → 按图标口径拼成 <b>198×198</b> 图标。头发按「后发 → 白模 → 前发」叠层：前后片一起拖入会自动配对，只拖一张时可在卡片上从文件夹查找另一片；图标默认命名 <code>btn_ + 素材原名</code>。
+      </section>
+
+      <section class="dropzone" id="dropzone" aria-label="拖入素材图片">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/bmp" multiple hidden>
+        <div class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 30V10" />
+            <path d="M15 19l9-9 9 9" />
+            <path d="M8 30v5a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-5" />
+          </svg>
+        </div>
+        <h2 class="dz-title">把素材图片拖到这里</h2>
+        <p class="dz-hint">可一次拖入多张 · 支持 PNG / JPG / WebP / BMP · 自动识别 衣服 / 头发 / 五官 / 配饰 / 背景</p>
+        <button class="btn btn-ghost" id="pickBtn" type="button">或 选择图片文件</button>
+      </section>
+
+      <div class="toolbar" id="toolbar">
+        <div class="count" id="countText"></div>
+        <div class="toolbar-actions">
+          <button class="btn btn-ghost" id="clearBtn" type="button">清空列表</button>
+          <button class="btn btn-primary" id="downloadAllBtn" type="button">全部生成并打包下载</button>
+        </div>
+      </div>
+
+      <section class="list" id="list"></section>
+
+      <details class="rules">
+        <summary>图标规范口径 · 命名规则说明</summary>
+        <div class="rules-body">
+          <h3>图标口径（198×198 RGB · 与 zaky-avatar 图标规范 v4 同源）</h3>
+          <table class="spec">
+            <thead>
+              <tr>
+                <th>类别</th>
+                <th>部位</th>
+                <th>底色</th>
+                <th>缩放规则</th>
+              </tr>
+            </thead>
+            <tbody id="specBody"></tbody>
+          </table>
+          <ul>
+            <li><b>头发只出一个图标</b>：后发 → 白模 → 前发（顺序错了后发会盖脸）。同批拖入的前/后片按文件名自动配对，只生成一个图标；只拖了一张时，可在卡片上点「从文件夹查找另一片」（或「选择另一片发片」手动选）。网页读不到本地目录，不会像本地工具那样单独拖一张就自动找到同目录另一片。</li>
+            <li><b>命名</b>：<code>btn_ + 素材原名</code>；头发层自动去掉 front/back 角色词。</li>
+            <li><b>识别</b>：文件名 token 优先（高置信），无 token 时按画面特征兜底（低置信）；识别不准直接在卡片上的下拉手动改。</li>
+            <li><b>下载</b>：单张点卡片「下载图标」；批量用顶部「全部生成并打包下载」（ZIP）。</li>
+          </ul>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p class="footer-text">&copy; 2026 MeeWoo. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/vendor/jszip.min.js"></script>
+  <script type="module" src="./avatar-icon.js"></script>
+</body>
+
+</html>
