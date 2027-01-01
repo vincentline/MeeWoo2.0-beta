@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avatar 小图标生成 - MeeWoo</title>
+
+  <!-- 纯前端静态工具页（类似 png-compression / fix-garbled-text）：拖图 → 自动识别类型 → 按 zaky-avatar
+       图标口径（v4，make_icon.py 为真相源）在浏览器内拼成 198×198 图标并下载；不依赖本地服务 -->
+  <link rel="stylesheet" href="avatar-icon.css">
+</head>
+
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-container">
+        <div class="header-left">
+          <a href="/" class="logo-link" title="回到主页">
+            <img class="logo-img" src="../shared/img/logo.png" alt="MeeWoo Logo" width="24" height="24">
+          </a>
+          <h1 class="header-title">Avatar 小图标生成</h1>
+        </div>
+        <div class="header-actions">
+          <span class="header-tag">198×198 图标</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="intro">
+        把装扮素材拖进来 → 自动识别类型 → 按图标口径拼成 <b>198×198</b> 图标。头发按「后发 → 白模 → 前发」叠层：前后片一起拖入会自动配对，只拖一张时可在卡片上从文件夹查找另一片；图标默认命名 <code>btn_ + 素材原名</code>。
+      </section>
+
+      <section class="dropzone" id="dropzone" aria-label="拖入素材图片">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/bmp" multiple hidden>
+        <div class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 30V10" />
+            <path d="M15 19l9-9 9 9" />
+            <path d="M8 30v5a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-5" />
+          </svg>
+        </div>
+        <h2 class="dz-title">把素材图片拖到这里</h2>
+        <p class="dz-hint">可一次拖入多张 · 支持 PNG / JPG / WebP / BMP · 自动识别 衣服 / 头发 / 五官 / 配饰 / 背景</p>
+        <button class="btn btn-ghost" id="pickBtn" type="button">或 选择图片文件</button>
+      </section>
+
+      <div class="toolbar" id="toolbar">
+        <div class="count" id="countText"></div>
+        <div class="toolbar-actions">
+          <button class="btn btn-ghost" id="clearBtn" type="button">清空列表</button>
+          <button class="btn btn-primary" id="downloadAllBtn" type="button">全部生成并打包下载</button>
+        </div>
+      </div>
+
+      <section class="list" id="list"></section>
+
+      <details class="rules">
+        <summary>图标规范口径 · 命名规则说明</summary>
+        <div class="rules-body">
+          <h3>图标口径（198×198 RGB · 与 zaky-avatar 图标规范 v4 同源）</h3>
+          <table class="spec">
+            <thead>
+              <tr>
+                <th>类别</th>
+                <th>部位</th>
+                <th>底色</th>
+                <th>缩放规则</th>
+              </tr>
+            </thead>
+            <tbody id="specBody"></tbody>
+          </table>
+          <ul>
+            <li><b>头发只出一个图标</b>：后发 → 白模 → 前发（顺序错了后发会盖脸）。同批拖入的前/后片按文件名自动配对，只生成一个图标；只拖了一张时，可在卡片上点「从文件夹查找另一片」（或「选择另一片发片」手动选）。网页读不到本地目录，不会像本地工具那样单独拖一张就自动找到同目录另一片。</li>
+            <li><b>命名</b>：图标默认 <code>btn_ + 素材原名</code>；头发层自动去掉 front/back（或前发/后发）角色词。素材文件名决定自动识别，改素材名照着下面的「素材命名规则」来。</li>
+            <li><b>识别</b>：文件名 token 优先（高置信），无 token 时按画面特征兜底（低置信）；识别不准直接在卡片上的下拉手动改。</li>
+            <li><b>下载</b>：单张点卡片「下载图标」；批量用顶部「全部生成并打包下载」（ZIP）。</li>
+          </ul>
+
+          <h3>素材命名规则（照着改素材文件名）</h3>
+          <p>
+            推荐格式：<code>{性别}_{类型}_{名称或序号}[_{其他信息}].png</code>（例：<code>famale_clothes_06.png</code>、<code>male_hair_red_gold_thor_armor_front.png</code>）。工具靠文件名里的词自动识别素材，改素材名按下面来最稳。
+          </p>
+          <table class="spec">
+            <thead>
+              <tr>
+                <th>素材</th>
+                <th>文件名里要带的识别词（任选其一，大小写不敏感）</th>
+                <th>例子</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>头发 · 前发</td><td><code>hair_front</code>、<code>前发</code>、<code>头发前</code></td><td><code>famale_hair_style01_front.png</code>、<code>女_双色发_前发层v4_750.png</code></td></tr>
+              <tr><td>头发 · 后发</td><td><code>hair_back</code>、<code>后发</code>、<code>头发后</code></td><td><code>male_hair_red_gold_thor_armor_back.png</code>、<code>男_兔耳_后发层_750.png</code></td></tr>
+              <tr><td>头发（单层 / 不分前后）</td><td><code>hair</code>、<code>头发</code>、<code>发型</code>（角色另用独立的 <code>front</code> / <code>back</code> 词标注）</td><td><code>famale_hair_style01.png</code></td></tr>
+              <tr><td>衣服</td><td><code>clothes</code>、<code>clothing</code>、<code>jacket</code>、<code>gown</code>、<code>dress</code>、<code>coat</code>、<code>shirt</code>、<code>衣服</code>、<code>服装</code>、<code>礼服</code>、<code>外套</code>、<code>上衣</code></td><td><code>famale_clothes_06.png</code></td></tr>
+              <tr><td>背景</td><td><code>background</code>、独立的 <code>bg</code>、<code>背景</code></td><td><code>bg_10.png</code></td></tr>
+              <tr><td>眼睛</td><td><code>eye</code>、<code>eyes</code>、<code>眼睛</code></td><td><code>famale_eye_style01.png</code></td></tr>
+              <tr><td>眉毛</td><td><code>brow</code>、<code>brows</code>、<code>眉毛</code></td><td><code>famale_brow_style01.png</code></td></tr>
+              <tr><td>嘴巴</td><td><code>mouth</code>、<code>嘴巴</code>、<code>嘴</code></td><td><code>famale_mouth_style01.png</code></td></tr>
+              <tr><td>鼻子</td><td><code>nose</code>、<code>鼻子</code>、<code>鼻</code></td><td><code>famale_nose_style01.png</code></td></tr>
+              <tr><td>眼镜</td><td><code>glass</code>、<code>glasses</code>、<code>眼镜</code></td><td><code>famale_glass_style01.png</code></td></tr>
+              <tr><td>项链</td><td><code>necklace</code>、<code>项链</code></td><td><code>famale_necklace_style01.png</code></td></tr>
+              <tr><td>帽子</td><td><code>hat</code>、<code>hats</code>、<code>帽子</code>、<code>帽</code>（「兜帽」「耳帽」不算）</td><td><code>female_hat_style01.png</code></td></tr>
+              <tr><td>耳环</td><td><code>earring</code>、<code>earrings</code>、<code>耳环</code></td><td><code>famale_earring_style01.png</code></td></tr>
+              <tr><td>胡子</td><td><code>mustache</code>、<code>beard</code>、<code>胡子</code></td><td><code>male_mustache_style01.png</code></td></tr>
+              <tr><td>皮肤（脸型 / 身形）</td><td>独立的 <code>skin</code> 或 <code>face</code>、<code>脸型</code>、<code>身形</code>、<code>身体</code>、<code>素体</code></td><td><code>female_skin_style01.png</code></td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><b>性别</b>：男写 <code>male</code>，女写 <code>famale</code>（固定拼写，<code>female</code> 也认但别用）；也可以直接写「男」「女」。头发没识别出性别时默认按女白模 <code>nv.png</code> 合成。</li>
+            <li><b>能用中文</b>：中文文件名、中文识别词都能认（如 <code>女_双色发_前发层v4_750.png</code>），生成的图标名保留中文（<code>btn_女_双色发_750.png</code>）；但正式交付建议用 <code>male_/famale_ + 英文类型词</code> 的格式，交接更稳。</li>
+            <li><b>头发前后片</b>：两片都要带角色词（<code>_front</code> / <code>_back</code> 或「前发」「后发」），除角色词外其余名字要一致（含 <code>v4</code> 这类版本号，版本不同不会自动配对）；合成一个图标后，图标名自动去掉角色词。</li>
+            <li><b>图标命名</b>：默认 <code>btn_ + 素材原名</code>（去扩展名）；原名已经以 <code>btn_</code> 开头不会叠成 <code>btn_btn_</code>；输出统一 <code>.png</code>；<code>\ / : * ? " &lt; &gt; |</code> 会被换成 <code>_</code>。可在卡片上直接改最终图标名。</li>
+            <li><b>别这样起名</b>：素材名不要以 <code>btn_</code> 开头（会被当成已经生成好的图标，不自动选类型）；不要含「待去背景」「白底」「合成」，或 <code>preview</code> 开头、<code>_</code> 开头（会被当成过程图 / QA 图并提示）；一个文件名里尽量只放一个类型词，同时出现多个时按固定优先级取第一个（头发前后片 &gt; 衣服 &gt; 背景 &gt; 五官 &gt; 配饰 &gt; 皮肤 &gt; 头发）。</li>
+          </ul>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p class="footer-text">&copy; 2026 MeeWoo. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/vendor/jszip.min.js"></script>
+  <script type="module" src="./avatar-icon.js"></script>
+</body>
+
+</html>

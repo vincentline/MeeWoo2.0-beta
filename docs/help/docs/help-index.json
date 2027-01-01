@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "siteTitle": "MeeWoo 帮助中心",
+  "tagline": "多格式动画预览与格式转换",
+  "groups": [
+    {
+      "id": "start",
+      "title": "开始使用",
+      "articles": [
+        {
+          "id": "overview",
+          "title": "概览",
+          "file": "overview.md",
+          "summary": "支持什么、导入与导出格式总表"
+        },
+        {
+          "id": "quick-start",
+          "title": "快速上手",
+          "file": "quick-start.md",
+          "summary": "拖入 → 摆位 → 替换 → 导出，四步走通"
+        },
+        {
+          "id": "shortcuts",
+          "title": "界面与快捷键速查",
+          "file": "shortcuts.md",
+          "summary": "画布操作、播放器、右键菜单与快捷键"
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "素材替换与编辑",
+      "articles": [
+        {
+          "id": "svga-materials",
+          "title": "SVGA 素材替换",
+          "file": "svga-materials.md",
+          "summary": "换图、换音频（mp3）、压缩导出新 SVGA"
+        },
+        {
+          "id": "dual-mp4-vap",
+          "title": "双通道 MP4 与 VAP",
+          "file": "dual-mp4-vap.md",
+          "summary": "YYEVA key 面板 / VAP 插槽替换与导出"
+        },
+        {
+          "id": "mp4-edit",
+          "title": "MP4 编辑与导出通用参数",
+          "file": "mp4-edit.md",
+          "summary": "MP4 编辑入口、导出参数与文件命名"
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "进阶处理工具",
+      "articles": [
+        {
+          "id": "video-processing",
+          "title": "视频处理",
+          "file": "video-processing.md",
+          "summary": "分段变速、画面淡入淡出与渐隐、音频替换与淡化"
+        },
+        {
+          "id": "image-processing",
+          "title": "图片处理与调色",
+          "file": "image-processing.md",
+          "summary": "布局、调色与局部缩放，一屏改好素材图"
+        },
+        {
+          "id": "ai-restyle",
+          "title": "AI 换风格",
+          "file": "ai-restyle.md",
+          "summary": "需模型代理与即梦登录；批量换同位置风格"
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "导出与独立工具箱",
+      "articles": [
+        {
+          "id": "export-matrix",
+          "title": "7 种导出目标与转换矩阵",
+          "file": "export-matrix.md",
+          "summary": "源格式能转哪些目标、有哪些限制"
+        },
+        {
+          "id": "batch-export",
+          "title": "批量导出与队列",
+          "file": "batch-export.md",
+          "summary": "批量导出、右上角队列、重试与拖回画布"
+        },
+        {
+          "id": "standalone-tools",
+          "title": "左侧 4 个独立工具",
+          "file": "standalone-tools.md",
+          "summary": "素材自助 / PNG 压缩 / 中文乱码修复 / Avatar 小图标"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "常见问题与排障",
+      "articles": [
+        {
+          "id": "faq",
+          "title": "FAQ 与意见反馈",
+          "file": "faq.md",
+          "summary": "常见疑问、数据与隐私、意见反馈入口"
+        },
+        {
+          "id": "export-failure",
+          "title": "导出失败与排查",
+          "file": "export-failure.md",
+          "summary": "按失败阶段与错误码定位问题"
+        }
+      ]
+    }
+  ]
+}
